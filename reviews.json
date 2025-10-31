@@ -1,0 +1,6 @@
+[
+  { "name": "Ayesha", "rating": 5, "date": "2025-08-12", "comment": "Great products and fast delivery!" },
+  { "name": "Rahim",  "rating": 4, "date": "2025-09-03", "comment": "Nice UI and smooth checkout." },
+  { "name": "Sneha",  "rating": 5, "date": "2025-09-22", "comment": "Love the deals. Coupon worked perfectly." },
+  { "name": "Arif",   "rating": 3, "date": "2025-10-01", "comment": "Decent quality. Could improve shipping options." }
+]

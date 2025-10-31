@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartShop – Online Product Store</title>
+  <!-- Tailwind Play CDN (ok for coursework; not for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef9ff', 100:'#d8f1ff', 200:'#b6e6ff', 300:'#83d5ff', 400:'#43beff', 500:'#14a3ff', 600:'#007fdb', 700:'#0063ae', 800:'#064e86', 900:'#0a426e'
+            }
+          },
+          boxShadow: { soft: '0 8px 24px rgba(0,0,0,0.08)'}
+        }
+      }
+    }
+  </script>
+  <!-- Font Awesome (for logo icon + social icons) -->
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  crossorigin="anonymous"
+/>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar{ display:none; }
+    .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 selection:bg-brand-100 selection:text-brand-800">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Stylish Logo -->
+        <a href="#home" class="group flex items-center gap-2 text-xl md:text-2xl font-bold tracking-tight">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 grid place-items-center shadow-md transform transition duration-300 group-hover:rotate-6 group-hover:scale-105">
+            <i class="fa-solid fa-cart-shopping text-white text-lg"></i>
+          </div>
+          <span class="bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent">
+            Smart<span class="font-extrabold">Shop</span>
+          </span>
+        </a>
+
+        <nav id="nav" class="hidden md:flex items-center gap-6">
+          <a href="#home" class="nav-link py-2">Home</a>
+          <a href="#products" class="nav-link py-2">Products</a>
+          <a href="#reviews" class="nav-link py-2">Reviews</a>
+          <a href="#contact" class="nav-link py-2">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50" title="Toggle Dark/Light">
+            <span id="themeIcon" class="block">🌙</span>
+          </button>
+          <button id="menuBtn" class="md:hidden p-2 rounded-xl border border-slate-200">☰</button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="md:hidden hidden pb-3">
+        <a href="#home" class="nav-link block py-2">Home</a>
+        <a href="#products" class="nav-link block py-2">Products</a>
+        <a href="#reviews" class="nav-link block py-2">Reviews</a>
+        <a href="#contact" class="nav-link block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Sliding Banner -->
+  <section id="home" class="pt-6">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="relative rounded-2xl overflow-hidden shadow-soft">
+        <div id="bannerTrack" class="whitespace-nowrap transition-transform duration-700">
+          <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1600&auto=format&fit=crop" class="w-full inline-block object-cover h-[240px] md:h-[360px]" alt="Sale 1"/>
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600&auto=format&fit=crop" class="w-full inline-block object-cover h-[240px] md:h-[360px]" alt="Sale 2"/>
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1600&auto=format&fit=crop" class="w-full inline-block object-cover h-[240px] md:h-[360px]" alt="Sale 3"/>
+          <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1600&auto=format&fit=crop" class="w-full inline-block object-cover h-[240px] md:h-[360px]" alt="Sale 4"/>
+        </div>
+        <button id="prevBanner" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow">←</button>
+        <button id="nextBanner" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white rounded-full p-2 shadow">→</button>
+        <div id="bannerDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Balance + Filters -->
+  <section class="py-8">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 grid md:grid-cols-3 gap-6 items-start">
+      <!-- Balance Card -->
+      <div class="md:col-span-1 rounded-2xl border border-slate-200 p-5 shadow-soft sticky md:top-24 bg-white">
+        <h2 class="text-lg font-semibold mb-2">💳 Your Balance</h2>
+        <p class="text-sm text-slate-600 mb-4">Start with 1000 BDT by default. Add more as needed.</p>
+        <div class="flex items-center justify-between">
+          <span class="text-2xl font-bold">৳ <span id="balance">0</span></span>
+          <div class="flex gap-2">
+            <button id="addMoney" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">+1000</button>
+            <button id="resetBalance" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50" title="Reset to 1000">Reset</button>
+          </div>
+        </div>
+        <p id="balanceWarn" class="hidden mt-3 text-sm text-red-600">⚠️ Not enough balance to add that item.</p>
+      </div>
+
+      <!-- Filters / Search / Sort -->
+      <div class="md:col-span-2 grid gap-4">
+        <div class="rounded-2xl border border-slate-200 p-4 bg-white flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+          <div class="flex items-center gap-2">
+            <input id="searchInput" type="text" placeholder="Search products..." class="w-56 md:w-72 rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring focus:ring-brand-200"/>
+            <select id="categorySelect" class="rounded-xl border border-slate-200 px-3 py-2">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" class="rounded-2xl border border-slate-200 px-3 py-2">
+              <option value="">Sort By</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating-desc">Rating: High → Low</option>
+            </select>
+            <button id="clearFilters" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">Clear</button>
+          </div>
+        </div>
+
+        <!-- Products + Cart -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Products -->
+          <div class="md:col-span-2">
+            <h2 class="text-xl font-semibold mb-3">🛍️ Products</h2>
+            <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <p id="productEmpty" class="hidden text-slate-500 mt-4">No products matched your filters.</p>
+          </div>
+
+          <!-- Cart + Wishlist -->
+          <aside class="md:col-span-1 rounded-2xl border border-slate-200 p-5 bg-white h-fit sticky md:top-24">
+            <h2 class="text-xl font-semibold mb-3">🧺 Cart</h2>
+            <ul id="cartList" class="space-y-3 max-h-80 overflow-auto no-scrollbar"></ul>
+            <p id="cartEmpty" class="text-slate-500">Your cart is empty.</p>
+            <!-- Wishlist UI -->
+            <h3 class="text-lg font-semibold mt-5 mb-2">❤️ Wishlist</h3>
+            <ul id="wishList" class="space-y-3 max-h-60 overflow-auto no-scrollbar"></ul>
+            <p id="wishEmpty" class="text-slate-500">No items in wishlist.</p>
+            <hr class="my-4"/>
+            <div class="space-y-1 text-sm">
+              <div class="flex justify-between"><span>Subtotal</span><span>৳ <span id="subtotal">0</span></span></div>
+              <div class="flex justify-between"><span>Delivery</span><span>৳ <span id="delivery">0</span></span></div>
+              <div class="flex justify-between"><span>Shipping</span><span>৳ <span id="shipping">0</span></span></div>
+              <div class="flex justify-between"><span>Discount</span><span>-৳ <span id="discount">0</span></span></div>
+              <div class="flex justify-between font-semibold border-t pt-2"><span>Total</span><span>৳ <span id="total">0</span></span></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2">
+              <input id="couponInput" type="text" placeholder="Coupon (SMART10)" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring focus:ring-brand-200"/>
+              <button id="applyCoupon" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">Apply</button>
+            </div>
+            <p id="couponMsg" class="mt-2 text-sm text-slate-600"></p>
+            <button id="checkoutBtn" class="w-full mt-4 bg-brand-600 hover:bg-brand-700 text-white py-2 rounded-xl disabled:opacity-60 disabled:cursor-not-allowed">Checkout</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-10 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <h2 class="text-xl font-semibold mb-4">⭐ Customer Reviews</h2>
+      <div class="relative rounded-2xl border border-slate-200 bg-white p-4 md:p-6 shadow-soft">
+        <div id="reviewTrack" class="flex transition-transform duration-700"></div>
+        <button id="prevReview" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white border border-slate-200 rounded-full p-2 shadow">←</button>
+        <button id="nextReview" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white border border-slate-200 rounded-full p-2 shadow">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-10">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 grid md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-soft">
+        <h2 class="text-xl font-semibold mb-3">📬 Contact Us</h2>
+        <form id="contactForm" class="space-y-3" novalidate>
+          <div>
+            <label class="text-sm">Name</label>
+            <input name="name" required class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="text-sm">Email</label>
+            <input name="email" type="email" required class="w-full rounded-xl border border-slate-200 px-3 py-2" />
+          </div>
+          <div>
+            <label class="text-sm">Message</label>
+            <textarea name="message" required class="w-full rounded-xl border border-slate-200 px-3 py-2 h-28"></textarea>
+          </div>
+          <button class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl">Send</button>
+          <p id="contactMsg" class="text-sm mt-2"></p>
+        </form>
+
+        <!-- Social Media (Facebook, Twitter, Instagram, WhatsApp) -->
+        <div class="mt-6 border-t pt-4">
+          <p class="font-medium mb-3">Follow Us</p>
+          <div class="flex gap-4">
+            <!-- Facebook -->
+            <a href="#" target="_blank" rel="noopener" aria-label="Facebook"
+               class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-600 text-white hover:bg-blue-700 transition">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <!-- Twitter -->
+            <a href="#" target="_blank" rel="noopener" aria-label="Twitter"
+               class="w-10 h-10 flex items-center justify-center rounded-full bg-sky-500 text-white hover:bg-sky-600 transition">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <!-- Instagram -->
+            <a href="#" target="_blank" rel="noopener" aria-label="Instagram"
+               class="w-10 h-10 flex items-center justify-center rounded-full bg-pink-600 text-white hover:bg-pink-700 transition">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <!-- WhatsApp -->
+            <a href="#" target="_blank" rel="noopener" aria-label="WhatsApp"
+               class="w-10 h-10 flex items-center justify-center rounded-full bg-green-500 text-white hover:bg-green-600 transition">
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 p-6 shadow-soft">
+        <h2 class="text-xl font-semibold mb-3">ℹ️ About SmartShop</h2>
+        <p class="text-slate-600">SmartShop is a demo storefront used for learning HTML, Tailwind CSS, and JavaScript DOM. It uses a public API for product data and showcases common e-commerce interactions such as carts, coupons, sorting, a user balance system, and a wishlist.</p>
+        <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-xl border border-slate-200">
+            <p class="font-medium">Team</p>
+            <p>Student Group</p>
+          </div>
+          <div class="p-3 rounded-xl border border-slate-200">
+            <p class="font-medium">Mission</p>
+            <p>Build with clean UI & accessible UX.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-8 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-semibold">SmartShop</p>
+        <p class="text-slate-600">© <span id="year"></span> SmartShop. All rights reserved.</p>
+      </div>
+      <div>
+        <p class="font-semibold">Quick Links</p>
+        <ul class="space-y-1">
+          <li><a href="#home" class="hover:underline">Home</a></li>
+          <li><a href="#products" class="hover:underline">Products</a></li>
+          <li><a href="#reviews" class="hover:underline">Reviews</a></li>
+          <li><a href="#contact" class="hover:underline">Contact</a></li>
+        </ul>
+      </div>
+      <div class="flex md:justify-end items-end">
+        <button id="backToTop" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
